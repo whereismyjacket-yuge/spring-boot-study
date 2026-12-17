@@ -1,0 +1,16 @@
+# Maven のビルド成果物（.class や jar が入る。Git に入れない）
+target/
+
+# VS Code の個人設定
+.vscode/
+
+# IntelliJ IDEA の個人設定
+.idea/
+*.iml
+
+# OS が勝手に作るファイル
+.DS_Store
+Thumbs.db
+
+# ログ
+*.log
