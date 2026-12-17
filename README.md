@@ -3,8 +3,9 @@
 タスク管理 API を題材に、Spring Boot の3層構成と Git / GitHub の基本操作を
 **合計約60分**で一通り体験するためのプロジェクト。
 
-前提: Java 21 と Maven がインストール済みであること（`mvn -v` で確認）。
-Maven Wrapper（mvnw）は同梱していないので、`mvn` コマンドを直接使う。
+前提: Java 21（JDK 21）がインストール済みであること（`java -version` で確認）。
+Maven の個別インストールは不要。Maven Wrapper（mvnw）を同梱しているので、
+Mac/Linux は `./mvnw`、Windows は `mvnw.cmd` を使う（初回だけ自動でダウンロードされる）。
 
 ## プロジェクト構成と3層の説明
 
@@ -56,7 +57,7 @@ API 一覧:
 ## 起動方法と動作確認
 
 ```bash
-mvn spring-boot:run
+./mvnw spring-boot:run
 ```
 
 起動したら別ターミナルで:
@@ -68,7 +69,7 @@ curl http://localhost:8080/tasks/1
 curl -X DELETE http://localhost:8080/tasks/1
 ```
 
-テスト: `mvn test`
+テスト: `./mvnw test`（Windows は `mvnw.cmd test`）
 
 ---
 
@@ -84,7 +85,7 @@ curl -X DELETE http://localhost:8080/tasks/1
 1. VS Code を開く → 左下の「><」またはコマンドパレット（Ctrl+Shift+P）→「Git: Clone」
 2. GitHub のリポジトリ URL を貼る → 保存先フォルダを選ぶ
 3. 「開きますか？」で「開く」
-4. ターミナル（Ctrl+@）で `mvn spring-boot:run` を実行
+4. ターミナル（Ctrl+@）で `./mvnw spring-boot:run` を実行
 5. ブラウザで http://localhost:8080/tasks を開く
 
 **コマンドの場合**
@@ -92,7 +93,7 @@ curl -X DELETE http://localhost:8080/tasks/1
 ```bash
 git clone https://github.com/<ユーザー名>/spring-boot-study.git
 cd spring-boot-study
-mvn spring-boot:run
+./mvnw spring-boot:run
 # 別ターミナルで
 curl http://localhost:8080/tasks
 curl -X POST http://localhost:8080/tasks -H "Content-Type: application/json" -d '{"title":"牛乳を買う"}'
